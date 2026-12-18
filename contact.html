@@ -7,9 +7,8 @@
   <meta name="description" content="30 minutes. No pitch. No demo. Tell us the operational challenge that's costing you the most — and we'll tell you honestly whether we can help." />
   <link rel="canonical" href="https://clarityaicg.com/contact" />
   <link rel="stylesheet" href="styles.css" />
-  <script src="https://bookings.nimbuspop.com/assets/embed.js"></script>
   <style>
-    .zoho-booking-embed {
+    .booking-embed {
       border-radius: 8px;
       overflow: hidden;
       border: 1px solid #2A3A5C;
@@ -76,18 +75,10 @@
       <div class="container">
         <div class="fade-up" style="max-width:680px;">
           <h2 id="contact-form-heading" style="font-size:28px; margin-bottom:16px;">Book a Discovery Call</h2>
-          <div class="zoho-booking-embed">
-            <div id="inline-container"></div>
+          <div class="booking-embed">
+            <!-- Google Calendar appointment schedule (inline booking page) -->
+            <iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1UTPsBe2Y2AE_g5mbpSyMj8SvIEZbIS7uBiGVaonzGnAmWcKgMpUSvHSZQzfjhTPuADNYRNjYq?gv=true" title="Book a discovery call with Clarity AI" style="border:0; display:block;" width="100%" height="1200" frameborder="0" loading="lazy"></iframe>
           </div>
-          <script>
-            window.onload = function() {
-              Bookings.inlineEmbed({
-                url: "https://clarityai.zohobookings.com/portal-embed#/4743680000000041049",
-                parent: "#inline-container",
-                height: "1200px"
-              });
-            };
-          </script>
         </div>
       </div>
     </section>
