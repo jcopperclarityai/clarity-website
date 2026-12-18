@@ -2016,3 +2016,8 @@ p { color: var(--white); line-height: 1.55; }
   .post-body p, .post-body ul li { font-size: 16px; }
 }
 .color-gray { color: var(--gray); }
+
+/* AI Roadmap Workshop feature card on Solutions */
+@media (max-width: 768px) {
+  .workshop-feature { grid-template-columns: 1fr !important; gap: 24px !important; }
+}
