@@ -402,9 +402,20 @@ p { color: var(--white); line-height: 1.55; }
 /* Wordmark */
 .wordmark {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
   text-decoration: none;
   flex-shrink: 0;
+}
+.wordmark-type {
+  display: flex;
+  flex-direction: column;
+}
+.wordmark-mark {
+  display: block;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 6px var(--green-glow));
 }
 .wordmark-text {
   font-size: 22px;
