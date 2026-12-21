@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Three EDI Misconfigurations We Find in Nearly Every JD Edwards Environment | Clarity AI Blog</title>
+  <meta name="description" content="Most JD Edwards EDI failures trace back to three setup gaps: stale item cross-references, inbound processing options left at go-live settings, and ASNs that run on a different clock than ship confirm. Here is how to check for each." />
+  <meta name="keywords" content="JD Edwards EDI, JDE EDI, EDI chargebacks, 850, 856 ASN, 810, item cross reference, trading partner setup, EDI assessment, Clarity AI"  />
+  <!-- Open Graph -->
+  <meta property="og:title" content="Three EDI Misconfigurations We Find in Nearly Every JD Edwards Environment | Clarity AI" />
+  <meta property="og:description" content="Three JD Edwards setup gaps explain most EDI rejects and chargebacks. Here is how to find each one." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://clarityaicg.com/blog-jde-edi-misconfigurations" />
+  <link rel="canonical" href="https://clarityaicg.com/blog-jde-edi-misconfigurations" />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- HEADER -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="index.html" class="wordmark" aria-label="clarityAI — Home">
+        <img class="wordmark-mark" src="assets/brand/clarityai-mark-dark.svg" alt="" width="38" height="38" />
+        <span class="wordmark-type">
+        <span class="wordmark-text"><span class="clarity">clarity</span><span class="ai-glyph">AI</span></span>
+        <span class="wordmark-eyebrow">Empowering Your Data</span>
+        </span>
+      </a>
+      <nav role="navigation" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="solutions.html">Solutions</a></li>
+          <li><a href="edi-intelligence.html">EDI Intelligence</a></li>
+          <li><a href="tools.html">Tools</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="blog.html" aria-current="page">Blog</a></li>
+          <li><a href="insights.html">Insights</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <a href="contact.html" class="btn-primary nav-cta">Book a Discovery Call</a>
+      <button class="hamburger" aria-label="Open navigation menu" aria-expanded="false" onclick="toggleNav(this)">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+      <a href="index.html">Home</a>
+      <a href="solutions.html">Solutions</a>
+      <a href="edi-intelligence.html">EDI Intelligence</a>
+      <a href="tools.html">Tools</a>
+      <a href="about.html">About</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="blog.html">Blog</a>
+      <a href="insights.html">Insights</a>
+      <a href="contact.html">Contact</a>
+      <a href="contact.html" class="btn-primary">Book a Discovery Call</a>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main id="main">
+
+    <!-- Post Hero -->
+    <section class="post-hero" aria-labelledby="post-heading">
+      <div class="container">
+        <p class="post-breadcrumb"><a href="blog.html">← Blog</a> &nbsp;/&nbsp; EDI Intelligence</p>
+        <span class="post-meta">
+          <span class="post-category">EDI Intelligence</span>
+          <span class="post-date">December 2026</span>
+          <span class="post-read-time">6 min read</span>
+        </span>
+        <h1 id="post-heading">Three EDI misconfigurations we find in nearly every JD Edwards environment.</h1>
+        <p class="post-deck">Before you call the trading partner, check the three places the problem usually lives: cross-references, inbound processing options and ASN timing.</p>
+      </div>
+    </section>
+
+    <!-- Post Body -->
+    <article>
+      <div class="post-body">
+
+        <img class="blog-feature-img" src="assets/blog/edi-jde-misconfigurations.svg" alt="Grid of EDI configuration settings with three misconfigurations flagged in green" width="1344" height="756" style="height:auto; margin-bottom:40px;" />
+
+        <p class="post-intro">Every JD Edwards EDI review we run starts the same way. The team has a list of trading partner problems. Rejects, chargebacks, ASNs that show up late. The assumption is that the partner keeps changing the rules.</p>
+
+        <p>Sometimes they do. Usually they don't.</p>
+
+        <p>When we trace the failures back, three setup gaps on the JDE side explain most of them. They show up in nearly every environment we assess, regardless of the translator or the VAN. None of them are exotic. All of them are fixable.</p>
+
+        <p>Holiday volume just ran every one of your trading partner connections at full load. If one of these gaps exists in your setup, your January chargeback reports are about to show it.</p>
+
+        <hr />
+
+        <h2>1. Item cross-references that drifted out of date</h2>
+
+        <p>Your trading partner orders with their item number or a UPC. JDE needs your short item number. The item cross-reference table bridges the two. When it's incomplete, the inbound 850 fails the edit step and the order sits in the EDI inbound tables waiting for someone to notice.</p>
+
+        <p>The cross-reference was probably accurate at go-live. Then products were added, packs changed and UPCs were reassigned. Nobody owned keeping it current. So every new item launch creates a quiet backlog of orders that never reach the sales order entry screens.</p>
+
+        <p><strong>The check:</strong> pull every inbound PO line that errored in the last 90 days and group by error. If cross-reference misses are in the top three, you don't have a partner problem. You have a master data ownership problem.</p>
+
+        <div class="post-callout">
+          <p>An order that fails the inbound edit doesn't throw an alarm. It waits. The first person to notice is usually the customer asking where their shipment is.</p>
+        </div>
+
+        <hr />
+
+        <h2>2. Inbound order processing options nobody has reviewed since go-live</h2>
+
+        <p>The inbound EDI order edit/create program runs on a version with processing options. Those options decide the order type, whether EDI prices override JDE pricing, how unknown ship-tos are handled, and what happens to lines that fail.</p>
+
+        <p>In most environments we assess, one version serves every partner. The options were set for the first big customer at go-live. Every partner added since inherited them, whether they fit or not.</p>
+
+        <p>The result shows up downstream. The price on the 850 doesn't match the price on your 810, and the partner deducts the difference. Or lines that should have been held went through, and you shipped product the partner didn't expect.</p>
+
+        <p><strong>The check:</strong> list every trading partner and the inbound version it runs. If ten partners with ten different pricing agreements share one version, the processing options are guessing for at least nine of them.</p>
+
+        <hr />
+
+        <h2>3. Ship confirm and the ASN running on different clocks</h2>
+
+        <p>Retail partners expect the 856 ASN before the truck arrives. Many of them charge back when it doesn't. In JDE, the ASN depends on ship confirm completing and the outbound extract running afterward.</p>
+
+        <p>Here's the gap we find most often. The warehouse confirms shipments at the end of the shift. The ASN extract runs on a schedule set years ago. The truck leaves at 2 PM. The ASN goes out at 6 PM. For a regional delivery, that's already late.</p>
+
+        <p>The second version of this gap is missing carton detail. The partner requires pack-level data with carton labels, and the ship confirm process only captures the order level. The ASN goes out on time and still fails compliance.</p>
+
+        <p><strong>The check:</strong> compare ASN send times to actual truck departure for one week. Then pull the chargeback codes from your largest retail partner. If ASN timing or content codes lead the list, the fix lives in your ship confirm process, not the partner's portal.</p>
+
+        <table class="post-data-table" aria-label="Three JD Edwards EDI misconfigurations">
+          <thead>
+            <tr>
+              <th scope="col">Misconfiguration</th>
+              <th scope="col">What It Causes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Item cross-references out of date</td><td>Inbound 850s fail the edit and sit unprocessed. Orders ship late or not at all.</td></tr>
+            <tr><td>Shared inbound version with go-live settings</td><td>Price mismatches between 850 and 810. Deductions and short pays.</td></tr>
+            <tr><td>Ship confirm and ASN timing out of sync</td><td>Late or incomplete 856s. Compliance chargebacks from retail partners.</td></tr>
+          </tbody>
+        </table>
+
+        <hr />
+
+        <h2>Why these three survive for years</h2>
+
+        <p>Each gap sits between two teams. Master data owns items, but EDI owns the cross-reference. IT owns the processing options, but sales owns the pricing agreements. The warehouse owns ship confirm, but customer service owns the chargebacks.</p>
+
+        <p>So every team sees a symptom and nobody sees the cause. The chargeback gets disputed, the order gets keyed by hand, and the setup stays exactly as it was.</p>
+
+        <hr />
+
+        <h2>Start with the evidence you already have</h2>
+
+        <p>You don't need a new translator or a new VAN to find these. You need three reports: inbound errors by type, inbound versions by partner, and ASN send times against truck departures. Most teams can pull all three in an afternoon.</p>
+
+        <p>If the reports point at your setup, that's good news. Setup problems are the ones you control.</p>
+
+        <p><strong>Before you call the trading partner, check the three places the problem usually lives.</strong></p>
+
+        <div class="post-cta">
+          <h3>Want someone to run the checks for you?</h3>
+          <p>The Clarity AI EDI Assessment takes three weeks. We trace every failure to its root cause in your JDE setup and hand you a prioritized roadmap with costs and timelines.</p>
+          <a href="edi-intelligence.html" class="btn-primary">See the EDI Assessment →</a>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- Related posts -->
+    <section class="section-alt" aria-labelledby="related-heading">
+      <div class="container">
+        <span class="eyebrow fade-up">Keep Reading</span>
+        <h2 id="related-heading" class="fade-up">More from the assessment floor.</h2>
+
+        <div class="blog-grid mt-48">
+
+          <article class="blog-card fade-up">
+            <img class="blog-card-img" src="assets/blog/ap-invoice-fraud.jpg" alt="" width="1344" height="756" loading="lazy" />
+            <div class="blog-card-body">
+              <span class="eyebrow" style="margin-bottom:6px;">AP Automation</span>
+              <h3>Why your AP team is the last to know about invoice fraud.</h3>
+              <p>By the time a duplicate invoice surfaces in your monthly review, the payment is already out the door. What continuous AP anomaly detection catches in the first 30 days.</p>
+              <div class="blog-meta">
+                <span class="date">May 2026</span>
+                <span class="author">Clarity AI</span>
+              </div>
+              <a href="blog-ap-fraud-detection.html" class="accent-link mt-16">Read →</a>
+            </div>
+          </article>
+
+          <article class="blog-card fade-up">
+            <img class="blog-card-img" src="assets/blog/edi-trading-partner.svg" alt="" width="1344" height="756" loading="lazy" />
+            <div class="blog-card-body">
+              <span class="eyebrow" style="margin-bottom:6px;">EDI Intelligence</span>
+              <h3>Your trading partner isn't the problem. Your setup is.</h3>
+              <p>When document rejects pile up, the first call goes to the trading partner. It usually shouldn't. Five ERP-side misconfigurations account for most EDI failures.</p>
+              <div class="blog-meta">
+                <span class="date">April 2026</span>
+                <span class="author">Clarity AI</span>
+              </div>
+              <a href="blog-trading-partner-edi.html" class="accent-link mt-16">Read →</a>
+            </div>
+          </article>
+
+          <article class="blog-card fade-up">
+            <img class="blog-card-img" src="assets/blog/ai-strategy-focus.svg" alt="" width="1344" height="756" loading="lazy" />
+            <div class="blog-card-body">
+              <span class="eyebrow" style="margin-bottom:6px;">AI Strategy</span>
+              <h3>The real reason your AI initiative will fail.</h3>
+              <p>Most AI projects don't fail because of the technology. They fail because the problem was never defined. Here's what that costs — and what to do instead.</p>
+              <div class="blog-meta">
+                <span class="date">April 2026</span>
+                <span class="author">Clarity AI</span>
+              </div>
+              <a href="blog-ai-implementation-failures.html" class="accent-link mt-16">Read →</a>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="text-center mt-48">
+          <a href="blog.html" class="btn-secondary">View All Posts →</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="index.html" class="wordmark" style="text-decoration:none; display:inline-flex; margin-bottom:12px;">
+          <img class="wordmark-mark" src="assets/brand/clarityai-mark-dark.svg" alt="" width="34" height="34" />
+          <span class="wordmark-text"><span class="clarity">clarity</span><span class="ai-glyph">AI</span></span>
+        </a>
+        <p class="tagline">Problem First. Technology Second.</p>
+        <p class="location">Orlando, Florida</p>
+        <p>Clarity AI builds AI agents and assessment services for operations teams who need results, not experiments.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul class="footer-links">
+          <li><a href="solutions.html">AI Agents</a></li>
+          <li><a href="ai-roadmap-workshop.html">AI Roadmap Workshop</a></li>
+          <li><a href="edi-intelligence.html">EDI Intelligence</a></li>
+          <li><a href="tools.html">ERP Tools</a></li>
+        </ul>
+        <h4 style="margin-top:28px;">Company</h4>
+        <ul class="footer-links">
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="insights.html">Insights</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <h4 style="margin-top:28px;">Resources</h4>
+        <ul class="footer-links">
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="contact.html">Book a Call</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact">
+          <a href="mailto:info@clarityaicg.com">info@clarityaicg.com</a>
+          <a href="tel:+14079709282">(407) 970-9282</a>
+          <a href="https://linkedin.com/company/clarityaicg" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </div>
+        <p class="newsletter-label" style="margin-top:24px;">New posts. Once a month. No fluff.</p>
+        <form class="newsletter-form" onsubmit="return false;" aria-label="Newsletter signup">
+          <label for="nl-email-post" style="position:absolute;width:1px;height:1px;overflow:hidden;">Email</label>
+          <input type="email" id="nl-email-post" placeholder="Your email address" autocomplete="email" />
+          <button type="submit" class="btn-primary">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      clarityAI &nbsp;|&nbsp; © 2026 Clarity AI Consulting Group &nbsp;|&nbsp; clarityaicg.com &nbsp;|&nbsp; Confidential information — do not reproduce without written permission.
+    </div>
+  </footer>
+
+  <script>
+    function toggleNav(btn) {
+      const nav = document.getElementById('mobile-nav');
+      const open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+    }
+    const fadeEls = document.querySelectorAll('.fade-up');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+      }, { threshold: 0.1 });
+      fadeEls.forEach(el => observer.observe(el));
+    } else { fadeEls.forEach(el => el.classList.add('visible')); }
+  </script>
+</body>
+</html>
