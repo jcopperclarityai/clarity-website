@@ -20,7 +20,10 @@
     item.classList.remove('dismissed');
     setOpen(!item.classList.contains('open'));
   });
-  item.addEventListener('mouseleave', () => item.classList.remove('dismissed'));
+  item.addEventListener('mouseleave', () => {
+    item.classList.remove('dismissed');
+    setOpen(false);
+  });
   item.addEventListener('focusout', (e) => {
     if (!item.contains(e.relatedTarget)) setOpen(false);
   });
