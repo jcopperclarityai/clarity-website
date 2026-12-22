@@ -2152,9 +2152,13 @@ p { color: var(--white); line-height: 1.55; }
   border: 1px solid var(--border-dim);
   border-left: 4px solid var(--green);
   border-radius: 6px;
-  background: var(--bg-card);
+  /* Google's booking page has a transparent background and dark text. */
+  background: #FFFFFF;
+  padding: 8px;
   overflow: hidden;
 }
+.design-session { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 48px; align-items: start; }
+@media (max-width: 1024px) { .design-session { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 1024px) { .design-hero { grid-template-columns: 1fr; gap: 40px; } .design-hero img { max-width: 560px; } }
 
 /* Homepage business lines: five across on desktop */
