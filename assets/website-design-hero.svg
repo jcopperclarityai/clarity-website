@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" font-family="Calibri, Carlito, 'Segoe UI', Arial, sans-serif">
+<rect x="20" y="20" width="520" height="430" rx="6" fill="#141b36" stroke="#2A3A5C" stroke-width="1.5"/>
+<path d="M20 58H540" stroke="#2A3A5C" stroke-width="1.5"/>
+<g fill="none" stroke="#AADDFF" stroke-width="1.5"><circle cx="42" cy="39" r="5"/><circle cx="60" cy="39" r="5"/><circle cx="78" cy="39" r="5"/></g>
+<rect x="104" y="29" width="300" height="20" rx="3" fill="#0D0D1A" stroke="#2A3A5C"/><text x="114" y="43.5" font-size="13" fill="#AADDFF" font-weight="400" text-anchor="start">yourbusiness.com</text>
+<rect x="44" y="80" width="70" height="8" rx="2" fill="#AADDFF" opacity="0.8"/><rect x="330" y="80" width="40" height="8" rx="2" fill="#AADDFF" opacity="0.35"/><rect x="384" y="80" width="40" height="8" rx="2" fill="#AADDFF" opacity="0.35"/><rect x="438" y="80" width="40" height="8" rx="2" fill="#AADDFF" opacity="0.35"/>
+<text x="44" y="142" font-size="28" fill="#FFFFFF" font-weight="700" text-anchor="start">Roof repair in Orlando</text>
+<rect x="44" y="160" width="230" height="8" rx="2" fill="#AADDFF" opacity="0.35"/><rect x="44" y="176" width="190" height="8" rx="2" fill="#AADDFF" opacity="0.35"/>
+<rect x="44" y="202" width="132" height="36" rx="3" fill="#4FB647"/><text x="110" y="225" font-size="15" fill="#1A1A2E" font-weight="700" text-anchor="middle">Book a visit</text>
+<rect x="188" y="202" width="112" height="36" rx="3" fill="none" stroke="#AADDFF"/><text x="244" y="225" font-size="15" fill="#AADDFF" font-weight="400" text-anchor="middle">Call now</text>
+<g fill="none" stroke="#AADDFF" stroke-width="2" stroke-linejoin="round"><path d="M352 170L432 112L512 170"/><path d="M368 160V238H496V160"/><path d="M418 238V196H446V238"/><path d="M382 182H402V202H382ZM462 182H482V202H462Z"/></g>
+<path d="M330 238H524" stroke="#4FB647" stroke-width="2"/>
+<g fill="#1A1A2E" stroke="#2A3A5C"><rect x="44" y="272" width="146" height="112" rx="4"/><rect x="206" y="272" width="146" height="112" rx="4"/><rect x="368" y="272" width="146" height="112" rx="4"/></g>
+<g fill="#4FB647"><rect x="44" y="272" width="4" height="112"/><rect x="206" y="272" width="4" height="112"/><rect x="368" y="272" width="4" height="112"/></g>
+<text x="62" y="302" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="start">Repairs</text><text x="224" y="302" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="start">New roofs</text><text x="386" y="302" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="start">Inspections</text>
+<rect x="62" y="318" width="104" height="8" rx="2" fill="#AADDFF" opacity="0.35"/><rect x="62" y="334" width="84" height="8" rx="2" fill="#AADDFF" opacity="0.35"/><rect x="224" y="318" width="104" height="8" rx="2" fill="#AADDFF" opacity="0.35"/><rect x="224" y="334" width="90" height="8" rx="2" fill="#AADDFF" opacity="0.35"/><rect x="386" y="318" width="104" height="8" rx="2" fill="#AADDFF" opacity="0.35"/><rect x="386" y="334" width="70" height="8" rx="2" fill="#AADDFF" opacity="0.35"/>
+<rect x="44" y="410" width="150" height="8" rx="2" fill="#AADDFF" opacity="0.25"/><rect x="44" y="426" width="110" height="8" rx="2" fill="#AADDFF" opacity="0.25"/>
+<rect x="330" y="318" width="290" height="182" rx="6" fill="#0D0D1A" stroke="#4FB647" stroke-width="1.5"/>
+<circle cx="350" cy="341" r="5" fill="#4FB647"/><text x="364" y="346" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="start">Agent, 9:42 PM</text>
+<path d="M330 360H620" stroke="#2A3A5C"/>
+<rect x="404" y="374" width="202" height="32" rx="4" fill="#20295A"/><text x="416" y="395" font-size="15" fill="#FFFFFF" font-weight="400" text-anchor="start">Can you come on Thursday?</text>
+<rect x="344" y="418" width="216" height="66" rx="4" fill="#141b36" stroke="#2A3A5C"/><text x="356" y="441" font-size="15" fill="#FFFFFF" font-weight="400" text-anchor="start">Yes. 10:00 AM is open.</text>
+<text x="356" y="467" font-size="15" fill="#4FB647" font-weight="700" text-anchor="start">Booked. See you then.</text>
+</svg>

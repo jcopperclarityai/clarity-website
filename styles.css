@@ -2144,3 +2144,16 @@ p { color: var(--white); line-height: 1.55; }
 @media (max-width: 768px) {
   .workshop-feature { grid-template-columns: 1fr !important; gap: 24px !important; }
 }
+
+/* AI Website Design page */
+.design-hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+.design-hero img { width: 100%; height: auto; display: block; }
+.design-hero-facts { color: var(--blue); }
+.design-booking {
+  border: 1px solid var(--border-dim);
+  border-left: 4px solid var(--green);
+  border-radius: 6px;
+  background: var(--bg-card);
+  overflow: hidden;
+}
+@media (max-width: 1024px) { .design-hero { grid-template-columns: 1fr; gap: 40px; } .design-hero img { max-width: 560px; } }
