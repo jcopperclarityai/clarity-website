@@ -518,6 +518,72 @@ p { color: var(--white); line-height: 1.55; }
 .mobile-nav a:hover { color: var(--green); }
 .mobile-nav .btn-primary { margin-top: 24px; text-align: center; width: 100%; }
 
+/* Solutions submenu (nav.js handles click, touch and Escape) */
+.submenu-toggle {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.75);
+  cursor: pointer;
+}
+.submenu-toggle::before {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 6px;
+  margin: -3px auto 0;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+.submenu-toggle:hover,
+.submenu-toggle[aria-expanded="true"] { color: var(--green); }
+.submenu-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 2px; }
+
+.has-submenu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 72px;
+  padding-top: 4px; /* lines the label up with the plain nav links */
+  box-sizing: border-box;
+}
+.has-submenu .submenu-toggle { padding: 8px 4px; margin-right: -8px; }
+.submenu {
+  position: absolute;
+  top: 100%;
+  left: -20px;
+  min-width: 290px;
+  padding: 8px 0;
+  list-style: none;
+  background: var(--bg-card);
+  border: 1px solid var(--border-dim);
+  border-top: 2px solid var(--green);
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.55);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 150ms, visibility 150ms;
+}
+.has-submenu:hover .submenu,
+.has-submenu.open .submenu { visibility: visible; opacity: 1; }
+.has-submenu.dismissed .submenu { visibility: hidden; opacity: 0; }
+.submenu a { display: block; padding: 11px 20px; }
+.submenu a:hover,
+.submenu a:focus-visible { color: var(--green); background: var(--green-dim); }
+.submenu a:focus-visible { outline-offset: -2px; }
+
+.mobile-nav { max-height: calc(100vh - 72px); overflow-y: auto; }
+.mobile-nav-row { display: flex; border-bottom: 1px solid rgba(42,58,92,0.6); }
+.mobile-nav-row a { flex: 1; border-bottom: none; }
+.mobile-nav-row .submenu-toggle { width: 48px; }
+.mobile-nav-row .submenu-toggle::before { width: 9px; height: 9px; }
+.mobile-submenu { display: none; }
+.mobile-submenu.open { display: block; }
+.mobile-submenu a { font-size: 12px; letter-spacing: 0.1em; padding: 12px 0 12px 16px; }
+
+/* Keep linked solutions clear of the sticky header */
+#main .card[id] { scroll-margin-top: 112px; }
+
 @media (max-width: 900px) {
   .nav-links { display: none; }
   .nav-cta { display: none; }

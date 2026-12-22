@@ -34,7 +34,20 @@
       <nav role="navigation" aria-label="Primary navigation">
         <ul class="nav-links">
           <li><a href="index.html">Home</a></li>
-          <li><a href="solutions.html">Solutions</a></li>
+          <li class="has-submenu">
+            <a href="solutions.html">Solutions</a>
+            <button type="button" class="submenu-toggle" aria-label="Show solutions" aria-expanded="false" aria-controls="solutions-menu"></button>
+            <ul class="submenu" id="solutions-menu">
+              <li><a href="solutions.html#ai-roadmap-workshop">AI Roadmap Workshop</a></li>
+              <li><a href="solutions.html#ap-fraud-detection">AP Anomaly &amp; Fraud Detection</a></li>
+              <li><a href="solutions.html#demand-signal-engine">Predictive Demand Signal Engine</a></li>
+              <li><a href="solutions.html#job-cost-variance">Job Cost Variance Agent</a></li>
+              <li><a href="solutions.html#smart-purchasing">Smart Purchasing Advisor</a></li>
+              <li><a href="solutions.html#executive-cockpit">Executive AI Cockpit</a></li>
+              <li><a href="solutions.html#scriptd">Scriptd</a></li>
+              <li><a href="solutions.html#jde-knowledge-export">JDE Knowledge Export</a></li>
+            </ul>
+          </li>
           <li><a href="edi-intelligence.html">EDI Intelligence</a></li>
           <li><a href="tools.html">Tools</a></li>
           <li><a href="about.html">About</a></li>
@@ -51,7 +64,20 @@
     </div>
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
       <a href="index.html">Home</a>
-      <a href="solutions.html">Solutions</a>
+      <div class="mobile-nav-row">
+        <a href="solutions.html">Solutions</a>
+        <button type="button" class="submenu-toggle" aria-label="Show solutions" aria-expanded="false" aria-controls="mobile-solutions-menu"></button>
+      </div>
+      <div class="mobile-submenu" id="mobile-solutions-menu">
+        <a href="solutions.html#ai-roadmap-workshop">AI Roadmap Workshop</a>
+        <a href="solutions.html#ap-fraud-detection">AP Anomaly &amp; Fraud Detection</a>
+        <a href="solutions.html#demand-signal-engine">Predictive Demand Signal Engine</a>
+        <a href="solutions.html#job-cost-variance">Job Cost Variance Agent</a>
+        <a href="solutions.html#smart-purchasing">Smart Purchasing Advisor</a>
+        <a href="solutions.html#executive-cockpit">Executive AI Cockpit</a>
+        <a href="solutions.html#scriptd">Scriptd</a>
+        <a href="solutions.html#jde-knowledge-export">JDE Knowledge Export</a>
+      </div>
       <a href="edi-intelligence.html">EDI Intelligence</a>
       <a href="tools.html">Tools</a>
       <a href="about.html">About</a>
@@ -300,5 +326,6 @@
       fadeEls.forEach(el => observer.observe(el));
     } else { fadeEls.forEach(el => el.classList.add('visible')); }
   </script>
+  <script src="nav.js"></script>
 </body>
 </html>
