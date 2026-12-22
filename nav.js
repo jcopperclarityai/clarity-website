@@ -20,7 +20,9 @@
     item.classList.remove('dismissed');
     setOpen(!item.classList.contains('open'));
   });
-  item.addEventListener('mouseleave', () => {
+  // Mouse only: a tap also fires leave events, which would close the menu at once.
+  item.addEventListener('pointerleave', (e) => {
+    if (e.pointerType !== 'mouse') return;
     item.classList.remove('dismissed');
     setOpen(false);
   });

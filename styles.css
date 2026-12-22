@@ -604,10 +604,22 @@ p { color: var(--white); line-height: 1.55; }
 /* Keep linked solutions clear of the sticky header */
 #main .card[id] { scroll-margin-top: 112px; }
 
-@media (max-width: 900px) {
+/* Laptops: tighter spacing keeps the full menu and the call button on screen,
+   including on machines without Calibri, where the fallback font is wider */
+@media (max-width: 1400px) {
+  .nav-links { gap: 16px; }
+  .nav-links a,
+  .has-submenu .submenu-toggle { letter-spacing: 0.08em; }
+  .nav-cta { padding-left: 18px; padding-right: 18px; }
+}
+/* Tablets: menu button, with the call button still in the header */
+@media (max-width: 1180px) {
   .nav-links { display: none; }
-  .nav-cta { display: none; }
+  .nav-cta { margin-left: auto; }
   .hamburger { display: flex; }
+}
+@media (max-width: 900px) {
+  .nav-cta { display: none; }
 }
 
 /* ============================================================
