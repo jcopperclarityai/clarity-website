@@ -2170,6 +2170,3 @@ p { color: var(--white); line-height: 1.55; }
 @media (min-width: 1025px) { .design-hero h1 { font-size: clamp(42px, 3.7vw, 54px); } }
 .design-hero .hero-line { display: block; }
 @media (min-width: 360px) { .design-hero .hero-line { white-space: nowrap; } }
-
-/* The Subscribe box has no mailing list behind it yet. Delete this rule once it does. */
-.newsletter-label, .newsletter-form { display: none; }
