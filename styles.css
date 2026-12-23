@@ -712,6 +712,13 @@ p { color: var(--white); line-height: 1.55; }
   box-shadow: 0 0 0 2px var(--blue-glow), 0 0 12px var(--blue-glow);
 }
 .newsletter-form .btn-primary { padding: 10px 18px; font-size: 11px; }
+[data-newsletter][hidden], .newsletter-captcha[hidden] { display: none !important; }
+.newsletter-form input { min-width: 0; }
+.newsletter-status { font-size: 13px; color: var(--blue); margin-top: 8px; }
+.newsletter-status:empty { display: none; }
+.newsletter-captcha { margin-top: 12px; }
+.cta-band .newsletter-status { font-size: 15px; }
+.cta-band .newsletter-captcha { display: flex; justify-content: center; }
 .newsletter-label {
   font-size: 13px;
   color: var(--gray);
